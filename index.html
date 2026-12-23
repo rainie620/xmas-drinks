@@ -125,8 +125,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 <div class="slot" id="slot"><canvas id="mc" width="376" height="234" aria-hidden="true"></canvas></div>
 <button class="lever" id="lever" aria-label="拉下拉霸，共有三次機會"><canvas id="lc" width="120" height="312" aria-hidden="true"></canvas></button>
 </div>
-<button class="btn" id="pull"><b id="pt">Pull the lever</b></button>
-<p class="note" id="ps">還可以拉 3 次</p>
+<button class="btn" id="pull"><b id="pt">拉一下拉霸</b></button>
+<p class="note" id="ps">請按 3 次</p>
 </div></section>
 
 <section class="leaf l2" id="p1" aria-label="卡片內頁" inert>
@@ -328,17 +328,17 @@ const tell=t=>{if($('say').textContent===t)return;$('say').textContent=t;if(!cal
 function pull(){if(n>2||spinning||s!==2)return;
   if(!deal){const pool=[...cats];deal=[0,1,2].map(()=>{const c=pool.splice(Math.floor(R()*pool.length),1)[0];return[c,any(drinks(c))]})}
   const i=n++, p=reels[i].p, k=17;spinning=true;save(); // 先記下次數再轉，重新整理也不會多一次機會
-  mach.classList.remove('idle');$('pull').disabled=$('lever').disabled=true;$('pt').textContent='Spinning…';$('ps').textContent=left();
+  mach.classList.remove('idle');$('pull').disabled=$('lever').disabled=true;$('pt').textContent='轉動中…';$('ps').textContent=left();
   if(calm)return land();
   $('lc').animate([{transform:'none'},{transform:'scaleY(-.72)',offset:.35,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'scaleY(1.08)',offset:.8},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.5,0,.3,1)'});
   p.prepend(cell(...deal[i]),...Array.from({length:k},()=>{const c=any(cats);return cell(c,any(drinks(c)))}));
   p.animate([{transform:`translateY(-${100-100/(k+2)}%)`,easing:'cubic-bezier(.35,.1,.2,1)'},{transform:`translateY(${16/(k+2)}%)`,offset:.9,easing:'ease-in-out'},{transform:'none'}],{duration:2200,delay:250,fill:'backwards'}).finished.then(land,land)}
-const left=()=>n<3?`還可以拉 ${3-n} 次`:'三次都拉完囉';
+const left=()=>n<3?`再按 ${3-n} 次`:'三次都按完囉';
 
 function land(){spinning=false;const all=n===3;
   reels.forEach(({b,p},i)=>{const open=i<n;p.replaceChildren(open?cell(...deal[i]):cell('',''));b.disabled=!all;b.setAttribute('aria-pressed',false);b.setAttribute('aria-label',open?deal[i][0]+'：'+plain(deal[i][1]):'還沒拉')});
   mach.classList.remove('chosen');mach.classList.toggle('idle',!all);mach.classList.toggle('done',all);$('ps').textContent=left();
-  $('lever').disabled=all;$('pull').disabled=all;$('pt').textContent=all?'Pick one':n===2?'Last pull':'Pull again';
+  $('lever').disabled=all;$('pull').disabled=all;$('pt').textContent=all?'圈一杯':n===2?'最後一次':'再拉一次';
   if(!all)return tell(['第一杯，','第二杯，'][n-1]+plain(deal[n-1][1])+'！');
   if(pick>=0)choose(pick,true);else{$('p2').classList.remove('ordering');tell('三杯裡面，圈一杯你最想喝的！');
     if(!calm&&s===2)$('c2').animate([{transform:'none'},{transform:'translateY(-1em) rotate(-3deg)'},{transform:'none'},{transform:'translateY(-.6em) rotate(3deg)'},{transform:'none'}],{duration:900,easing:'ease-in-out'})}}
