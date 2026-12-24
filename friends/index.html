@@ -58,7 +58,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .msg{position:absolute;inset:2.1em 2.3em 1.9em 2.8em;display:flex;flex-direction:column;font-size:1.15em;line-height:1.68;text-align:justify;text-wrap:pretty;color:var(--dark)}
 .msg p{margin:0 0 .85em}
 /* 朋友版文案較長：字和段距縮小一點才放得下 */
-.msg{font-size:1em;line-height:1.6}.msg p{margin-bottom:.5em}
+.msg{font-size:1em;line-height:1.6}.msg p{margin-bottom:.5em}.msg .end{white-space:nowrap}
 /* 段落像墨水暈開：遮罩由左上斜掃到右下，同時微微浮起、字距收攏 */
 .msg p,.say{-webkit-mask:linear-gradient(115deg,#000 40%,#0000 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(115deg,#000 40%,#0000 60%) 100% 0/300% 100% no-repeat;transform:translateY(.4em);letter-spacing:.06em;transition:-webkit-mask-position .3s,mask-position .3s,transform .3s,letter-spacing .3s}
 .s1 .msg p,.s2 .msg p,.s2 .say{-webkit-mask-position:0 0;mask-position:0 0;transform:none;letter-spacing:.01em;transition:-webkit-mask-position 1.6s var(--d) cubic-bezier(.6,0,.25,1),mask-position 1.6s var(--d) cubic-bezier(.6,0,.25,1),transform 1.6s var(--d) cubic-bezier(.2,.7,.2,1),letter-spacing 2s var(--d) cubic-bezier(.2,.7,.2,1)}
@@ -132,8 +132,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 <p>今年對我來說是很不一樣的一年，因為有了小孩，讓原本忙碌的日常變得更加緊湊。謝謝妳當初願意一口答應，幫我分擔了許多設計上的大小事。</p>
 <p>一直覺得妳是一個非常認真、細心又可靠的人，交給妳的事情總是能讓人很放心。有妳的協助，真的替我減輕了不少負擔，也讓我在忙碌的生活中多了一份安心，很開心今年能與妳一起合作。</p>
 <p>雖然 AI 的快速發展，讓未來充滿許多未知與挑戰，但希望我們都能在這個變化快速的時代裡，找到自己的價值，走出屬於自己的路！</p>
-<p>謝謝妳近一年的幫忙，</p>
-<p class="sign"><span>聖誕快樂！</span><span id="from">Rainie</span></p>
+<p class="end">謝謝妳近一年的幫忙，聖誕快樂！</p>
+<p class="sign"><span id="from">Rainie</span></p>
 </div></div>
 <div class="face back" aria-hidden="true"></div></section>
 
